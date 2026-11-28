@@ -13,7 +13,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import { readImageSize, sendContent, slugify, uploadImage } from "@/components/admin/admin-api";
+import { readImageSize, sendContent, slugify, uploadImage, uploadCoverImage } from "@/components/admin/admin-api";
 import { SafeImage } from "@/components/ui/safe-image";
 import type { GalleryFolder, Photo, SiteContent } from "@/lib/types";
 

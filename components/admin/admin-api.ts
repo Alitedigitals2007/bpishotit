@@ -16,9 +16,10 @@ export async function sendContent(content: SiteContent) {
   return data.content as SiteContent;
 }
 
-export async function uploadImage(file: File) {
+export async function uploadImage(file: File, folderId?: string) {
   const formData = new FormData();
   formData.append("file", file);
+  if (folderId) formData.append("folderId", folderId);
 
   const response = await fetch("/api/admin/upload", {
     method: "POST",
@@ -28,6 +29,25 @@ export async function uploadImage(file: File) {
 
   if (!response.ok) {
     throw new Error(data.error || "Unable to upload image.");
+  }
+
+  return data as { ok: boolean; src: string; filename: string };
+}
+
+export async function uploadCoverImage(file: File, folderId: string) {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("folderId", folderId);
+  formData.append("isCoverImage", "true");
+
+  const response = await fetch("/api/admin/upload", {
+    method: "POST",
+    body: formData,
+  });
+  const data = await response.json().catch(() => ({ ok: false }));
+
+  if (!response.ok) {
+    throw new Error(data.error || "Unable to upload cover image.");
   }
 
   return data as { ok: boolean; src: string; filename: string };
