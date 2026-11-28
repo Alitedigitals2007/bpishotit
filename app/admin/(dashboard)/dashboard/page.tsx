@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Image as ImageIcon, Layers, Monitor } from "lucide-react";
 import { SafeImage } from "@/components/ui/safe-image";
-import { getContent } from "@/lib/content-store";
+import { getContent } from "@/lib/content-store-db";
 
 export default async function AdminDashboard() {
   const content = await getContent();

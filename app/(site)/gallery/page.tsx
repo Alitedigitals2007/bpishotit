@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PublicGallery } from "@/components/site/public-gallery";
-import { getContent } from "@/lib/content-store";
+import { getContent } from "@/lib/content-store-db";
 
 export const metadata: Metadata = {
   title: "Gallery",

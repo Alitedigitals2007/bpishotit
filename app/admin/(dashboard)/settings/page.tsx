@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SiteSettingsEditor } from "@/components/admin/site-settings-editor";
-import { getContent } from "@/lib/content-store";
+import { getContent } from "@/lib/content-store-db";
 
 export const metadata: Metadata = { title: "Site settings" };
 

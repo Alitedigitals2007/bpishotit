@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GalleryManager } from "@/components/admin/gallery-manager";
-import { getContent } from "@/lib/content-store";
+import { getContent } from "@/lib/content-store-db";
 
 export const metadata: Metadata = { title: "Gallery manager" };
 

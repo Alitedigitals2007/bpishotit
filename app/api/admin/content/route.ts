@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isAdminAuthenticated } from "@/lib/auth";
-import { getContent, saveContent } from "@/lib/content-store";
+import { getContent, saveContent } from "@/lib/content-store-db";
 import { siteContentSchema } from "@/lib/schema";
 
 export const runtime = "nodejs";

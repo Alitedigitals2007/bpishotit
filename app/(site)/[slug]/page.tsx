@@ -5,7 +5,7 @@ import { Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContactForm } from "@/components/site/contact-form";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
-import { getContent } from "@/lib/content-store";
+import { getContent } from "@/lib/content-store-db";
 import { getPhoneLinks, getSocialLinks, getTelHref } from "@/lib/contact-links";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

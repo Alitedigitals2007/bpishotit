@@ -11,7 +11,7 @@ import { Hero } from "@/components/site/hero";
 import { Marquee } from "@/components/site/marquee";
 import { Reveal } from "@/components/site/reveal";
 import { SafeImage } from "@/components/ui/safe-image";
-import { getContent } from "@/lib/content-store";
+import { getContent } from "@/lib/content-store-db";
 import type { Service } from "@/lib/types";
 
 const serviceIcons = {

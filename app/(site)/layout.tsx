@@ -2,7 +2,7 @@ import { PageFrame } from "@/components/site/page-frame";
 import { ScrollProgress } from "@/components/site/scroll-progress";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { getContent } from "@/lib/content-store";
+import { getContent } from "@/lib/content-store-db";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const content = await getContent();
