@@ -15,26 +15,26 @@ export type Stat = {
 
 export type ContactMethod = {
   id: string;
-  label: string;
-  value: string;
+  label?: string;
+  value?: string;
 };
 
 export type SocialLink = {
   id: string;
-  label: string;
-  url: string;
+  label?: string;
+  url?: string;
 };
 
 export type ContactDetails = {
-  eyebrow: string;
-  heading: string;
-  intro: string;
-  availability: string;
-  responseTime: string;
-  address: string;
-  formEyebrow: string;
-  formHeading: string;
-  formNote: string;
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+  availability?: string;
+  responseTime?: string;
+  address?: string;
+  formEyebrow?: string;
+  formHeading?: string;
+  formNote?: string;
   projectTypes: string[];
 };
 

@@ -20,18 +20,18 @@ export const settings = pgTable("settings", {
   email: varchar("email", { length: 200 }).notNull(),
   phone: varchar("phone", { length: 60 }).notNull(),
   instagram: varchar("instagram", { length: 200 }).notNull(),
-  phones: jsonb("phones").$type<Array<{ id: string; label: string; value: string }>>().notNull().default([]),
-  socials: jsonb("socials").$type<Array<{ id: string; label: string; url: string }>>().notNull().default([]),
+  phones: jsonb("phones").$type<Array<{ id: string; label?: string; value?: string }>>().notNull().default([]),
+  socials: jsonb("socials").$type<Array<{ id: string; label?: string; url?: string }>>().notNull().default([]),
   contact: jsonb("contact").$type<{
-    eyebrow: string;
-    heading: string;
-    intro: string;
-    availability: string;
-    responseTime: string;
-    address: string;
-    formEyebrow: string;
-    formHeading: string;
-    formNote: string;
+    eyebrow?: string;
+    heading?: string;
+    intro?: string;
+    availability?: string;
+    responseTime?: string;
+    address?: string;
+    formEyebrow?: string;
+    formHeading?: string;
+    formNote?: string;
     projectTypes: string[];
   }>().notNull(),
   announcement: varchar("announcement", { length: 240 }),

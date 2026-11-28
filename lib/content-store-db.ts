@@ -114,11 +114,23 @@ export async function getContent(): Promise<SiteContent> {
   }
 }
 
+function cleanSettings(s: SiteSettings): SiteSettings {
+  return {
+    ...s,
+    phones: (s.phones ?? []).filter((p) => p.value?.trim() || p.label?.trim()),
+    socials: (s.socials ?? []).filter((so) => so.url?.trim() || so.label?.trim()),
+    contact: {
+      ...s.contact,
+      projectTypes: (s.contact.projectTypes ?? []).filter((t) => t.trim()),
+    },
+  };
+}
+
 export async function saveContent(content: SiteContent): Promise<SiteContent> {
   // neon-http driver doesn't support transactions, run sequentially
   // Update settings (upsert)
   const existingSettings = await db.select().from(settings).limit(1);
-  const s = content.settings;
+  const s = cleanSettings(content.settings);
 
   if (existingSettings.length > 0) {
     await db

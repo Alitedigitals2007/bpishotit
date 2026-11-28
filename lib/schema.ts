@@ -17,26 +17,26 @@ const statSchema = z.object({
 
 const contactMethodSchema = z.object({
   id: z.string().min(1),
-  label: z.string().min(1).max(80),
-  value: z.string().min(1).max(100),
+  label: z.string().max(80).optional(),
+  value: z.string().max(100).optional(),
 });
 
 const socialLinkSchema = z.object({
   id: z.string().min(1),
-  label: z.string().min(1).max(80),
-  url: z.string().min(1).max(500),
+  label: z.string().max(80).optional(),
+  url: z.string().max(500).optional(),
 });
 
 const contactDetailsSchema = z.object({
-  eyebrow: z.string().max(180),
-  heading: z.string().min(1).max(240),
-  intro: z.string().min(1).max(1200),
-  availability: z.string().max(180),
-  responseTime: z.string().max(180),
-  address: z.string().max(240),
-  formEyebrow: z.string().max(180),
-  formHeading: z.string().min(1).max(240),
-  formNote: z.string().max(500),
+  eyebrow: z.string().max(180).optional(),
+  heading: z.string().max(240).optional(),
+  intro: z.string().max(1200).optional(),
+  availability: z.string().max(180).optional(),
+  responseTime: z.string().max(180).optional(),
+  address: z.string().max(240).optional(),
+  formEyebrow: z.string().max(180).optional(),
+  formHeading: z.string().max(240).optional(),
+  formNote: z.string().max(500).optional(),
   projectTypes: z.array(z.string().max(100)).max(20),
 });
 

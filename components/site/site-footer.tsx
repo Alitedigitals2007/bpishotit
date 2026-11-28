@@ -46,14 +46,14 @@ export function SiteFooter({
           <span className="footer-label">Find us</span>
           <a href={`mailto:${settings.email}`}>{settings.email}</a>
           {phones.map((phone) => (
-            <a href={getTelHref(phone.value)} key={phone.id}>
-              {phone.label}: {phone.value}
+            <a href={getTelHref(phone.value ?? "")} key={phone.id}>
+              {phone.label ?? "Phone"}: {phone.value ?? ""}
             </a>
           ))}
           <div className="footer-socials">
             {socials.map((social) => (
-              <a href={social.url} target="_blank" rel="noreferrer" key={social.id}>
-                {social.label} ↗
+              <a href={social.url ?? "#"} target="_blank" rel="noreferrer" key={social.id}>
+                {social.label ?? "Social"} ↗
               </a>
             ))}
           </div>

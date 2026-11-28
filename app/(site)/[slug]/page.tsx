@@ -72,24 +72,24 @@ export default async function PublicPage({ params }: { params: Promise<{ slug: s
               {phones.map((phone) => (
                 <div className="contact-method" key={phone.id}>
                   <Phone size={17} />
-                  <span>{phone.label}</span>
-                  <a href={getTelHref(phone.value)}>{phone.value}</a>
+                  <span>{phone.label ?? "Phone"}</span>
+                  <a href={getTelHref(phone.value ?? "")}>{phone.value ?? ""}</a>
                 </div>
               ))}
               <div className="contact-method">
                 <MapPin size={17} />
                 <span>Based in</span>
-                <p>{contact.address}</p>
+                <p>{contact.address ?? ""}</p>
               </div>
               <div className="contact-method">
                 <MessageCircle size={17} />
                 <span>Availability</span>
-                <p>{contact.availability}</p>
+                <p>{contact.availability ?? ""}</p>
               </div>
               <div className="contact-method">
                 <Clock3 size={17} />
                 <span>Response time</span>
-                <p>{contact.responseTime}</p>
+                <p>{contact.responseTime ?? ""}</p>
               </div>
             </Reveal>
 
