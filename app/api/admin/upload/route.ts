@@ -1,9 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { galleryFolders } from "@/lib/db/schema";
+import { storedImages, galleryFolders } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 
 export const runtime = "nodejs";
@@ -66,26 +65,38 @@ export async function POST(request: Request) {
     const baseName = folderSlug ? slugify(folderSlug) : "image";
     const filename = `${baseName}-${Date.now()}-${randomUUID().slice(0, 8)}.${extension}`;
 
-    // Upload to Vercel Blob
-    const blob = await put(filename, file, {
-      access: "public",
-      addRandomSuffix: false,
+    // Convert file to base64
+    const bytes = await file.arrayBuffer();
+    const buffer = Buffer.from(bytes);
+    const base64 = buffer.toString("base64");
+    const dataUrl = `data:${file.type};base64,${base64}`;
+
+    // Store in Neon database
+    const imageId = randomUUID();
+    await db.insert(storedImages).values({
+      id: imageId,
+      filename,
+      contentType: file.type,
+      data: base64,
+      size: file.size,
+      folderId: folderId || null,
     });
 
     // If this is a cover image upload, update the folder
     if (isCoverImage && folderId) {
       await db.update(galleryFolders)
-        .set({ coverImage: blob.url, coverImageAlt: folderSlug || "Folder cover" })
+        .set({ coverImage: `/api/images/${imageId}`, coverImageAlt: folderSlug || "Folder cover" })
         .where(eq(galleryFolders.id, folderId));
     }
 
     return NextResponse.json({
       ok: true,
-      src: blob.url,
+      src: `/api/images/${imageId}`,
       filename: file.name,
       size: file.size,
       type: file.type,
       isCoverImage,
+      imageId,
     });
   } catch (error) {
     console.error("Image upload failed.", error);

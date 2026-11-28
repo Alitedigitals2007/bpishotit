@@ -162,6 +162,22 @@ export const pageViews = pgTable(
   })
 );
 
+export const storedImages = pgTable(
+  "stored_images",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    filename: varchar("filename", { length: 255 }).notNull(),
+    contentType: varchar("content_type", { length: 100 }).notNull(),
+    data: text("data").notNull(), // base64 encoded
+    size: integer("size").notNull(),
+    folderId: uuid("folder_id").references(() => galleryFolders.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => ({
+    folderIdx: index("stored_images_folder_idx").on(table.folderId),
+  })
+);
+
 export type Settings = typeof settings.$inferSelect;
 export type NewSettings = typeof settings.$inferInsert;
 export type Page = typeof pages.$inferSelect;
@@ -174,3 +190,5 @@ export type FormSubmission = typeof formSubmissions.$inferSelect;
 export type NewFormSubmission = typeof formSubmissions.$inferInsert;
 export type PageView = typeof pageViews.$inferSelect;
 export type NewPageView = typeof pageViews.$inferInsert;
+export type StoredImage = typeof storedImages.$inferSelect;
+export type NewStoredImage = typeof storedImages.$inferInsert;
