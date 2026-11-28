@@ -115,50 +115,15 @@ export async function getContent(): Promise<SiteContent> {
 }
 
 export async function saveContent(content: SiteContent): Promise<SiteContent> {
-  const client = db;
+  // neon-http driver doesn't support transactions, run sequentially
+  // Update settings (upsert)
+  const existingSettings = await db.select().from(settings).limit(1);
+  const s = content.settings;
 
-  await client.transaction(async (tx) => {
-    // Update settings (upsert)
-    const existingSettings = await tx.select().from(settings).limit(1);
-    const s = content.settings;
-
-    if (existingSettings.length > 0) {
-      await tx
-        .update(settings)
-        .set({
-          brandName: s.brandName,
-          brandTagline: s.brandTagline,
-          location: s.location,
-          email: s.email,
-          phone: s.phone,
-          instagram: s.instagram,
-          phones: s.phones,
-          socials: s.socials,
-          contact: s.contact,
-          announcement: s.announcement,
-          heroEyebrow: s.heroEyebrow,
-          heroTitle: s.heroTitle,
-          heroSubtitle: s.heroSubtitle,
-          heroCtaLabel: s.heroCtaLabel,
-          heroSecondaryLabel: s.heroSecondaryLabel,
-          heroImage: s.heroImage,
-          heroImageAlt: s.heroImageAlt,
-          introEyebrow: s.introEyebrow,
-          introTitle: s.introTitle,
-          introBody: s.introBody,
-          servicesEyebrow: s.servicesEyebrow,
-          servicesTitle: s.servicesTitle,
-          servicesBody: s.servicesBody,
-          services: s.services,
-          stats: s.stats,
-          testimonialQuote: s.testimonialQuote,
-          testimonialAuthor: s.testimonialAuthor,
-          footerNote: s.footerNote,
-          updatedAt: new Date(),
-        })
-        .where(eq(settings.id, existingSettings[0].id));
-    } else {
-      await tx.insert(settings).values({
+  if (existingSettings.length > 0) {
+    await db
+      .update(settings)
+      .set({
         brandName: s.brandName,
         brandTagline: s.brandTagline,
         location: s.location,
@@ -187,67 +152,99 @@ export async function saveContent(content: SiteContent): Promise<SiteContent> {
         testimonialQuote: s.testimonialQuote,
         testimonialAuthor: s.testimonialAuthor,
         footerNote: s.footerNote,
-      });
-    }
+        updatedAt: new Date(),
+      })
+      .where(eq(settings.id, existingSettings[0].id));
+  } else {
+    await db.insert(settings).values({
+      brandName: s.brandName,
+      brandTagline: s.brandTagline,
+      location: s.location,
+      email: s.email,
+      phone: s.phone,
+      instagram: s.instagram,
+      phones: s.phones,
+      socials: s.socials,
+      contact: s.contact,
+      announcement: s.announcement,
+      heroEyebrow: s.heroEyebrow,
+      heroTitle: s.heroTitle,
+      heroSubtitle: s.heroSubtitle,
+      heroCtaLabel: s.heroCtaLabel,
+      heroSecondaryLabel: s.heroSecondaryLabel,
+      heroImage: s.heroImage,
+      heroImageAlt: s.heroImageAlt,
+      introEyebrow: s.introEyebrow,
+      introTitle: s.introTitle,
+      introBody: s.introBody,
+      servicesEyebrow: s.servicesEyebrow,
+      servicesTitle: s.servicesTitle,
+      servicesBody: s.servicesBody,
+      services: s.services,
+      stats: s.stats,
+      testimonialQuote: s.testimonialQuote,
+      testimonialAuthor: s.testimonialAuthor,
+      footerNote: s.footerNote,
+    });
+  }
 
-    // Pages: delete all and re-insert (simpler for ordering)
-    await tx.delete(pages);
-    if (content.pages.length > 0) {
-      await tx.insert(pages).values(
-        content.pages.map((page) => ({
-          id: page.id,
-          slug: page.slug,
-          title: page.title,
-          eyebrow: page.eyebrow,
-          summary: page.summary,
-          body: page.body,
-          coverImage: page.coverImage,
-          coverImageAlt: page.coverImageAlt,
-          seoDescription: page.seoDescription,
-          showInNav: page.showInNav,
-          status: page.status,
-          order: page.order,
-        }))
-      );
-    }
+  // Pages: delete all and re-insert (simpler for ordering)
+  await db.delete(pages);
+  if (content.pages.length > 0) {
+    await db.insert(pages).values(
+      content.pages.map((page) => ({
+        id: page.id,
+        slug: page.slug,
+        title: page.title,
+        eyebrow: page.eyebrow,
+        summary: page.summary,
+        body: page.body,
+        coverImage: page.coverImage,
+        coverImageAlt: page.coverImageAlt,
+        seoDescription: page.seoDescription,
+        showInNav: page.showInNav,
+        status: page.status,
+        order: page.order,
+      }))
+    );
+  }
 
-    // Folders: delete all and re-insert
-    await tx.delete(galleryFolders);
-    if (content.folders.length > 0) {
-      await tx.insert(galleryFolders).values(
-        content.folders.map((folder) => ({
-          id: folder.id,
-          name: folder.name,
-          slug: folder.slug,
-          description: folder.description,
-          coverImage: folder.coverImage,
-          coverImageAlt: folder.coverImageAlt,
-          status: folder.status,
-          order: folder.order,
-        }))
-      );
-    }
+  // Folders: delete all and re-insert
+  await db.delete(galleryFolders);
+  if (content.folders.length > 0) {
+    await db.insert(galleryFolders).values(
+      content.folders.map((folder) => ({
+        id: folder.id,
+        name: folder.name,
+        slug: folder.slug,
+        description: folder.description,
+        coverImage: folder.coverImage,
+        coverImageAlt: folder.coverImageAlt,
+        status: folder.status,
+        order: folder.order,
+      }))
+    );
+  }
 
-    // Photos: delete all and re-insert
-    await tx.delete(photos);
-    if (content.photos.length > 0) {
-      await tx.insert(photos).values(
-        content.photos.map((photo) => ({
-          id: photo.id,
-          folderId: photo.folderId,
-          title: photo.title,
-          description: photo.description,
-          src: photo.src,
-          alt: photo.alt,
-          width: photo.width,
-          height: photo.height,
-          status: photo.status,
-          featured: photo.featured,
-          order: photo.order,
-        }))
-      );
-    }
-  });
+  // Photos: delete all and re-insert
+  await db.delete(photos);
+  if (content.photos.length > 0) {
+    await db.insert(photos).values(
+      content.photos.map((photo) => ({
+        id: photo.id,
+        folderId: photo.folderId,
+        title: photo.title,
+        description: photo.description,
+        src: photo.src,
+        alt: photo.alt,
+        width: photo.width,
+        height: photo.height,
+        status: photo.status,
+        featured: photo.featured,
+        order: photo.order,
+      }))
+    );
+  }
 
   return getContent();
 }
