@@ -1241,6 +1241,61 @@ h3 {
   text-align: center;
 }
 
+/* Gallery Skeleton */
+.skeleton-filter {
+  height: 36px;
+  width: 100px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--paper-deep) 25%, var(--cream) 50%, var(--paper-deep) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-card {
+  grid-column: span 6 !important;
+  padding-top: 0 !important;
+}
+
+@media (min-width: 850px) {
+  .skeleton-card:nth-child(odd) {
+    grid-column: span 5 !important;
+  }
+  .skeleton-card:nth-child(even) {
+    grid-column: span 3 !important;
+  }
+}
+
+.skeleton-image {
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(90deg, var(--paper-deep) 25%, var(--cream) 50%, var(--paper-deep) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-caption {
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.skeleton-line {
+  height: 24px;
+  width: 60%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--paper-deep) 25%, var(--cream) 50%, var(--paper-deep) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-line.short {
+  width: 30%;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
 .safe-image-fallback {
   position: absolute;
   inset: 0;
@@ -1888,10 +1943,21 @@ h3 {
   .gallery-toolbar {
     align-items: flex-start;
     gap: 15px;
+    flex-wrap: wrap;
   }
 
   .gallery-filters {
-    gap: 22px;
+    gap: 16px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gallery-filters button {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
   }
 
   .gallery-count {
