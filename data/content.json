@@ -1,0 +1,143 @@
+{
+  "version": 4,
+  "updatedAt": "2026-11-28T11:37:24.446Z",
+  "settings": {
+    "brandName": "BPI Shot It",
+    "brandTagline": "Stories, held still.",
+    "location": "Lagos · Available worldwide",
+    "email": "hello@bpishotit.studio",
+    "phone": "+234 800 000 0000",
+    "instagram": "https://instagram.com/bpishotit",
+    "phones": [
+      {
+        "id": "phone-legacy",
+        "label": "Phone",
+        "value": "+234 800 000 0000"
+      }
+    ],
+    "socials": [
+      {
+        "id": "social-legacy",
+        "label": "Instagram",
+        "url": "https://instagram.com/bpishotit"
+      }
+    ],
+    "contact": {
+      "eyebrow": "Start here",
+      "heading": "Give us the outline. We'll shape the story.",
+      "intro": "Share your date, your idea and the feeling you want to capture. We will reply with availability, a tailored guide and clear next steps.",
+      "availability": "Now booking select 2026 commissions",
+      "responseTime": "Replies within 2 business days",
+      "address": "Lagos, Nigeria · Available worldwide",
+      "formEyebrow": "Project details",
+      "formHeading": "Tell us what you have in mind.",
+      "formNote": "This prepares your message in your email app, ready to send.",
+      "projectTypes": [
+        "Wedding photography",
+        "Portrait session",
+        "Brand story",
+        "Editorial commission",
+        "Something else"
+      ]
+    },
+    "announcement": "Now booking select 2026 commissions",
+    "heroEyebrow": "Independent photography studio · Lagos / Worldwide",
+    "heroTitle": "We photograph the feeling, not just the frame.",
+    "heroSubtitle": "Honest, atmospheric imagery for people, brands and celebrations who care about how it feels.",
+    "heroCtaLabel": "Explore the work",
+    "heroSecondaryLabel": "Start a project",
+    "heroImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&h=1500&q=88",
+    "heroImageAlt": "A newly married couple walking together at sunset",
+    "introEyebrow": "The BPI approach",
+    "introTitle": "Calm direction. Honest moments. Timeless photographs.",
+    "introBody": "BPI Shot It is an independent photography studio built around a simple idea: the best images feel lived in. We combine thoughtful direction with documentary instincts, creating photographs that feel polished without ever feeling forced.",
+    "servicesEyebrow": "What we make",
+    "servicesTitle": "Made for the moments that matter.",
+    "servicesBody": "From a quiet afternoon with your family to a full campaign for your next launch, every project is shaped around your story.",
+    "services": [
+      {
+        "id": "service-weddings",
+        "title": "Weddings",
+        "description": "Unscripted emotion and artful portraits for celebrations that deserve more than a formula.",
+        "icon": "heart"
+      },
+      {
+        "id": "service-portraits",
+        "title": "Portraits",
+        "description": "Relaxed, character-led sessions with just enough direction to make you feel completely yourself.",
+        "icon": "camera"
+      },
+      {
+        "id": "service-brands",
+        "title": "Brand stories",
+        "description": "Strategic imagery that gives your brand a visual voice and keeps people scrolling.",
+        "icon": "sparkles"
+      },
+      {
+        "id": "service-editorial",
+        "title": "Editorial",
+        "description": "Concept-led campaigns for publications, designers and teams with a story to tell.",
+        "icon": "briefcase"
+      }
+    ],
+    "stats": [
+      {
+        "id": "stat-1",
+        "value": "08+",
+        "label": "Years behind the lens"
+      },
+      {
+        "id": "stat-2",
+        "value": "240+",
+        "label": "Stories captured"
+      },
+      {
+        "id": "stat-3",
+        "value": "12",
+        "label": "Countries travelled"
+      },
+      {
+        "id": "stat-4",
+        "value": "100%",
+        "label": "Human, always"
+      }
+    ],
+    "testimonialQuote": "They gave us more than photographs. They gave us the feeling of that day back, exactly as we remember it.",
+    "testimonialAuthor": "Amara & Tobi · Wedding in Lagos",
+    "footerNote": "Thoughtful photography for intimate moments, ambitious ideas, and everything between."
+  },
+  "pages": [
+    {
+      "id": "page-story",
+      "slug": "story",
+      "title": "More than a photographer. A calm presence.",
+      "eyebrow": "Our story",
+      "summary": "BPI Shot It was founded on the belief that beautiful photographs begin with trust, direction and time.",
+      "body": "We started BPI Shot It because too many people remember feeling like a prop in their own photographs. Our approach is different. We take time to understand the people we photograph, create just enough direction to help you settle in, and leave plenty of room for the unplanned moments to happen.\n\nOur work sits between documentary and editorial: honest enough to feel personal, but crafted with the care of a magazine story. Whether we are photographing your family or your next collection, the goal is always the same — images that hold up years later.\n\nBased in Lagos and available worldwide, we work with a small network of trusted stylists, makeup artists and producers so every commission feels considered from the first conversation to the final delivery.",
+      "coverImage": "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1800&h=1200&q=88",
+      "coverImageAlt": "Photographer working in a softly lit studio",
+      "seoDescription": "Meet BPI Shot It, an independent photography studio creating honest, artful images for people and brands.",
+      "showInNav": true,
+      "status": "published",
+      "order": 1,
+      "updatedAt": "2026-11-28T08:58:52.809Z"
+    },
+    {
+      "id": "page-contact",
+      "slug": "contact",
+      "title": "Tell us what you are imagining.",
+      "eyebrow": "Contact",
+      "summary": "Share your date, your idea and the feeling you want to capture. We will reply with availability and next steps.",
+      "body": "Every project begins with a simple message. Tell us where and when you are planning to shoot, what you need and what made you stop here. If you are not sure yet, that is completely fine — a short conversation is often enough to get us started.\n\nWe usually reply within two business days with availability, a tailored guide and a clear proposal. For bookings that are less than six weeks away, mention the date in your email so we can prioritise it.\n\nBased in Lagos and available for commissions worldwide, we love travelling for the right story.",
+      "coverImage": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&h=1200&q=88",
+      "coverImageAlt": "A quiet, cinematic wedding moment",
+      "seoDescription": "Contact BPI Shot It to discuss weddings, portraits, brand or editorial photography commissions.",
+      "showInNav": true,
+      "status": "published",
+      "order": 3,
+      "updatedAt": "2026-11-28T08:58:52.809Z"
+    }
+  ],
+  "folders": [],
+  "photos": []
+}
