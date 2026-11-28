@@ -8,6 +8,13 @@
       "when": 1795871111001,
       "tag": "0000_flimsy_felicia_hardy",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795873578614,
+      "tag": "0001_salty_scarlet_witch",
+      "breakpoints": true
     }
   ]
 }

@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ExternalLink, Files, Image, LayoutDashboard, LogOut, Settings } from "lucide-react";
+import { ExternalLink, Files, Image, LayoutDashboard, LogOut, Settings, MessageSquare, BarChart2 } from "lucide-react";
 import type { ReactNode } from "react";
 
 const navItems = [
   { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/pages", label: "Pages", icon: Files },
   { href: "/admin/gallery", label: "Gallery", icon: Image },
+  { href: "/admin/forms", label: "Form submissions", icon: MessageSquare },
+  { href: "/admin/analytics", label: "Analytics", icon: BarChart2 },
   { href: "/admin/settings", label: "Site settings", icon: Settings },
 ];
 

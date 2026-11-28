@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { PublicGallery } from "@/components/site/public-gallery";
+import { GalleryClient } from "@/components/site/gallery-client";
 import { getContent } from "@/lib/content-store-db";
 
 export const metadata: Metadata = {
   title: "Gallery",
   description: "Explore selected weddings, portraits, brand stories and editorial photography by BPI Shot It.",
 };
+
+export const dynamic = "force-dynamic";
 
 export default async function GalleryPage() {
   const content = await getContent();
@@ -27,7 +29,7 @@ export default async function GalleryPage() {
           </p>
         </div>
       </section>
-      <PublicGallery photos={photos} folders={folders} />
+      <GalleryClient photos={photos} folders={folders} />
     </main>
   );
 }

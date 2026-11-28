@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 
@@ -22,6 +21,7 @@ export async function POST(request: Request) {
   try {
     const formData = await request.formData();
     const file = formData.get("file");
+    const folderId = formData.get("folderId") as string | null;
 
     if (!(file instanceof File)) {
       return NextResponse.json({ ok: false, error: "Choose an image to upload." }, { status: 400 });
@@ -39,15 +39,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: "Images must be smaller than 15 MB." }, { status: 413 });
     }
 
-    const uploadDirectory = path.join(process.cwd(), "public", "uploads");
-    await mkdir(uploadDirectory, { recursive: true });
-    const filename = `${Date.now()}-${randomUUID().slice(0, 8)}.${extension}`;
-    const bytes = Buffer.from(await file.arrayBuffer());
-    await writeFile(path.join(uploadDirectory, filename), bytes);
+    // Generate filename: folder-name_timestamp_uuid.ext (if folderId provided)
+    const baseName = folderId ? folderId.replace("folder-", "") : "image";
+    const filename = `${baseName}-${Date.now()}-${randomUUID().slice(0, 8)}.${extension}`;
+
+    // Upload to Vercel Blob
+    const blob = await put(filename, file, {
+      access: "public",
+      addRandomSuffix: false,
+    });
 
     return NextResponse.json({
       ok: true,
-      src: `/uploads/${filename}`,
+      src: blob.url,
       filename: file.name,
       size: file.size,
       type: file.type,

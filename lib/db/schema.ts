@@ -128,6 +128,40 @@ export const photos = pgTable(
   })
 );
 
+export const formSubmissions = pgTable(
+  "form_submissions",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    name: varchar("name", { length: 180 }).notNull(),
+    email: varchar("email", { length: 200 }).notNull(),
+    projectType: varchar("project_type", { length: 180 }).notNull(),
+    preferredDate: varchar("preferred_date", { length: 60 }),
+    message: text("message").notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("new"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => ({
+    statusIdx: index("form_submissions_status_idx").on(table.status),
+    createdAtIdx: index("form_submissions_created_idx").on(table.createdAt),
+  })
+);
+
+export const pageViews = pgTable(
+  "page_views",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    path: varchar("path", { length: 500 }).notNull(),
+    referrer: varchar("referrer", { length: 1000 }),
+    userAgent: varchar("user_agent", { length: 500 }),
+    ipHash: varchar("ip_hash", { length: 64 }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => ({
+    pathIdx: index("page_views_path_idx").on(table.path),
+    createdAtIdx: index("page_views_created_idx").on(table.createdAt),
+  })
+);
+
 export type Settings = typeof settings.$inferSelect;
 export type NewSettings = typeof settings.$inferInsert;
 export type Page = typeof pages.$inferSelect;
@@ -136,3 +170,7 @@ export type GalleryFolder = typeof galleryFolders.$inferSelect;
 export type NewGalleryFolder = typeof galleryFolders.$inferInsert;
 export type Photo = typeof photos.$inferSelect;
 export type NewPhoto = typeof photos.$inferInsert;
+export type FormSubmission = typeof formSubmissions.$inferSelect;
+export type NewFormSubmission = typeof formSubmissions.$inferInsert;
+export type PageView = typeof pageViews.$inferSelect;
+export type NewPageView = typeof pageViews.$inferInsert;
