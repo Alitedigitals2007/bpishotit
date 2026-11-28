@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { GalleryClient } from "@/components/site/gallery-client";
 import { getContent } from "@/lib/content-store-db";
+import SocialCards from "@/components/ui/card-fan-carousel";
+import { Reveal } from "@/components/site/reveal";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -18,6 +20,13 @@ export default async function GalleryPage() {
     .filter((photo) => photo.status === "published" && folders.some((folder) => folder.id === photo.folderId))
     .sort((a, b) => a.order - b.order);
 
+  // Featured cards for carousel (first 12 published photos)
+  const featuredCards = photos.slice(0, 12).map((photo) => ({
+    imgUrl: photo.src,
+    alt: photo.alt,
+    linkUrl: `/gallery?photo=${photo.id}`,
+  }));
+
   return (
     <main className="gallery-page">
       <section className="gallery-page__header">
@@ -29,6 +38,13 @@ export default async function GalleryPage() {
           </p>
         </div>
       </section>
+
+      {featuredCards.length > 0 && (
+        <Reveal className="gallery-carousel" delay={0.1}>
+          <SocialCards cards={featuredCards} />
+        </Reveal>
+      )}
+
       <GalleryClient photos={photos} folders={folders} />
     </main>
   );
